@@ -1,0 +1,24 @@
+package xiaojin.popcrack.init.util;
+
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
+import org.jetbrains.annotations.NotNull;
+import xiaojin.popcrack.init.ModItems;
+
+import java.util.function.Function;
+
+
+public abstract class ItemRegisterUtil {
+
+	@NotNull
+	protected static DeferredItem<Item> register
+			(String name, Item.Properties properties) {
+		return register(name, Item::new, properties);
+	}
+
+	@NotNull
+	protected static <I extends Item> DeferredItem<I> register
+			(String name, Function<Item.Properties, ? extends I> item, Item.Properties properties) {
+		return ModItems.REGISTRY.registerItem(name, item, properties);
+	}
+}
